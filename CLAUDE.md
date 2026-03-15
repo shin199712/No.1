@@ -1,26 +1,26 @@
 # CLAUDE.md
 
-This file provides guidance for AI assistants (Claude and others) working in this repository.
+このファイルは、このリポジトリで作業するAIアシスタント（Claudeなど）向けのガイダンスを提供します。
 
-## Repository Overview
+## リポジトリ概要
 
-**Status**: Newly initialized repository, ready for development.
+**ステータス**: 新規初期化済みリポジトリ。開発準備完了。
 
-- **Remote**: `http://local_proxy@127.0.0.1:45103/git/shin199712/No.1`
-- **Default branch**: `main` (or `master`)
-- **Feature branches**: Follow the `claude/<description>-<session-id>` naming convention
+- **リモート**: `http://local_proxy@127.0.0.1:45103/git/shin199712/No.1`
+- **デフォルトブランチ**: `main`（または `master`）
+- **フィーチャーブランチ**: `claude/<説明>-<セッションID>` の命名規則に従う
 
-## Git Workflow
+## Gitワークフロー
 
-### Branch Naming
+### ブランチ命名規則
 
-- Feature branches created by Claude agents follow the pattern:
-  `claude/<short-description>-<session-id>`
-- Human feature branches: `feature/<description>`, `fix/<description>`, `chore/<description>`
+- Claudeエージェントが作成するフィーチャーブランチは以下のパターンに従う:
+  `claude/<短い説明>-<セッションID>`
+- 人間のフィーチャーブランチ: `feature/<説明>`、`fix/<説明>`、`chore/<説明>`
 
-### Commit Conventions
+### コミット規約
 
-Write clear, concise commit messages in the imperative mood:
+命令形で明確かつ簡潔なコミットメッセージを書く:
 
 ```
 Add user authentication module
@@ -28,120 +28,120 @@ Fix null pointer in payment processor
 Refactor API response serialization
 ```
 
-Avoid vague messages like "fix bug" or "update stuff".
+「fix bug」や「update stuff」のような曖昧なメッセージは避ける。
 
-### Push Procedure
+### プッシュ手順
 
-Always use:
-
-```bash
-git push -u origin <branch-name>
-```
-
-If the push fails due to network errors, retry with exponential backoff (2s, 4s, 8s, 16s — up to 4 retries).
-
-### Pull / Fetch
-
-Prefer fetching specific branches:
+常に以下を使用する:
 
 ```bash
-git fetch origin <branch-name>
-git pull origin <branch-name>
+git push -u origin <ブランチ名>
 ```
 
-## Development Conventions
+ネットワークエラーでプッシュが失敗した場合は、指数バックオフ（2秒、4秒、8秒、16秒 — 最大4回）でリトライする。
 
-> **Note**: This repository has no source code yet. When the stack is established, update this section with language-specific conventions, build commands, test commands, and linting setup.
+### プル / フェッチ
 
-### General Principles
+特定のブランチをフェッチすることを優先する:
 
-- Keep changes minimal and focused — only modify what is directly required.
-- Do not refactor surrounding code while fixing a bug.
-- Do not add docstrings, comments, or type annotations to code you didn't touch.
-- Prefer editing existing files over creating new ones.
-- Avoid backwards-compatibility shims, feature flags, or re-exports for removed code.
+```bash
+git fetch origin <ブランチ名>
+git pull origin <ブランチ名>
+```
 
-### Security
+## 開発規約
 
-- Never commit secrets, credentials, `.env` files, or API keys.
-- Validate input at system boundaries (user input, external APIs). Trust internal code.
-- Avoid introducing OWASP Top 10 vulnerabilities (SQL injection, XSS, command injection, etc.).
+> **注意**: このリポジトリにはまだソースコードがありません。スタックが確立されたら、言語固有の規約、ビルドコマンド、テストコマンド、リントのセットアップをこのセクションに追加してください。
 
-### File Organization
+### 基本方針
 
-Document file layout here once the project structure is established. Example placeholder:
+- 変更は最小限かつ目的に集中させる — 直接必要なものだけを変更する。
+- バグ修正中に周辺コードをリファクタリングしない。
+- 触れていないコードにdocstring、コメント、型アノテーションを追加しない。
+- 新しいファイルを作成するより既存ファイルの編集を優先する。
+- 削除済みコードの後方互換性シム、フィーチャーフラグ、再エクスポートは避ける。
+
+### セキュリティ
+
+- シークレット、認証情報、`.env` ファイル、APIキーは絶対にコミットしない。
+- システム境界（ユーザー入力、外部API）でのみ入力を検証する。内部コードは信頼する。
+- OWASP Top 10 の脆弱性（SQLインジェクション、XSS、コマンドインジェクションなど）を導入しない。
+
+### ファイル構成
+
+プロジェクト構造が確立されたら、ここにファイルレイアウトを記述する。プレースホルダー例:
 
 ```
 /
-├── src/          # Application source code
-├── tests/        # Test suites
-├── docs/         # Documentation
-└── CLAUDE.md     # This file
+├── src/          # アプリケーションのソースコード
+├── tests/        # テストスイート
+├── docs/         # ドキュメント
+└── CLAUDE.md     # このファイル
 ```
 
-## Building & Running
+## ビルド & 実行
 
-> Fill in once build tooling is chosen.
+> ビルドツールが選定されたら記入する。
 
 ```bash
-# Example (update for actual stack)
+# 例（実際のスタックに合わせて更新）
 # npm install && npm run build
 # pip install -r requirements.txt
 # cargo build
 ```
 
-## Testing
+## テスト
 
-> Fill in once a test framework is selected.
+> テストフレームワークが選定されたら記入する。
 
 ```bash
-# Example (update for actual stack)
+# 例（実際のスタックに合わせて更新）
 # npm test
 # pytest
 # cargo test
 # go test ./...
 ```
 
-## Linting & Formatting
+## リント & フォーマット
 
-> Fill in once linting tools are configured.
+> リントツールが設定されたら記入する。
 
 ```bash
-# Example (update for actual stack)
+# 例（実際のスタックに合わせて更新）
 # npm run lint
 # ruff check . && black .
 # cargo clippy
 ```
 
-## Environment Variables
+## 環境変数
 
-Document required environment variables here as they are introduced. Example:
+導入時に必要な環境変数をここに記述する。例:
 
-| Variable        | Required | Description                  |
-|-----------------|----------|------------------------------|
-| `DATABASE_URL`  | Yes      | Connection string for the DB |
-| `API_KEY`       | Yes      | External service API key     |
-| `LOG_LEVEL`     | No       | Logging verbosity (default: `info`) |
+| 変数名          | 必須 | 説明                         |
+|-----------------|------|------------------------------|
+| `DATABASE_URL`  | 必須 | DBへの接続文字列             |
+| `API_KEY`       | 必須 | 外部サービスのAPIキー        |
+| `LOG_LEVEL`     | 任意 | ログの詳細度（デフォルト: `info`） |
 
-Store secrets in `.env` (never committed) and reference `.env.example` for the expected shape.
+シークレットは `.env`（コミット禁止）に保存し、`.env.example` で期待される形式を参照する。
 
-## AI Assistant Guidelines
+## AIアシスタントガイドライン
 
-When working in this repository as an AI agent:
+AIエージェントとしてこのリポジトリで作業する際:
 
-1. **Read before editing** — always read the target file before making changes.
-2. **Stay in scope** — only modify what was explicitly requested.
-3. **Prefer the right tool** — use `Read`, `Edit`, `Write`, `Grep`, `Glob` over shell equivalents.
-4. **Confirm destructive actions** — force pushes, file deletions, and branch resets require explicit user confirmation.
-5. **No silent assumptions** — if requirements are ambiguous, ask before implementing.
-6. **One task at a time** — mark todos in progress before starting, complete before moving on.
-7. **Push to the correct branch** — the branch name must start with `claude/` and match the session id; pushes to wrong branches return HTTP 403.
+1. **編集前に読む** — 変更を加える前に必ずターゲットファイルを読む。
+2. **スコープを守る** — 明示的に要求されたものだけを変更する。
+3. **適切なツールを使う** — シェルの代わりに `Read`、`Edit`、`Write`、`Grep`、`Glob` を使用する。
+4. **破壊的な操作は確認する** — フォースプッシュ、ファイル削除、ブランチリセットはユーザーの明示的な確認が必要。
+5. **暗黙の仮定をしない** — 要件が曖昧な場合は実装前に確認する。
+6. **一度に一つのタスク** — 開始前にTODOを進行中としてマークし、完了してから次へ進む。
+7. **正しいブランチにプッシュする** — ブランチ名は `claude/` で始まりセッションIDと一致する必要がある。誤ったブランチへのプッシュはHTTP 403を返す。
 
-## Updating This File
+## このファイルの更新
 
-Keep CLAUDE.md current as the project evolves:
+プロジェクトの進化に合わせてCLAUDE.mdを常に最新の状態に保つ:
 
-- Add the tech stack section when dependencies are chosen.
-- Add build, test, and lint commands once tooling is set up.
-- Document new environment variables as they are introduced.
-- Capture architectural decisions and key conventions here so future AI sessions have accurate context.
+- 依存関係が選定されたらテックスタックセクションを追加する。
+- ツールが設定されたらビルド、テスト、リントコマンドを追加する。
+- 新しい環境変数が導入されたら随時記述する。
+- 将来のAIセッションが正確なコンテキストを持てるよう、アーキテクチャの決定と主要な規約をここに記録する。
