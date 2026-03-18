@@ -2,13 +2,30 @@
 
 このファイルは、このリポジトリで作業するAIアシスタント（Claudeなど）向けのガイダンスを提供します。
 
+**最終更新**: 2026-03-18
+
 ## リポジトリ概要
 
-**ステータス**: 新規初期化済みリポジトリ。開発準備完了。
+**ステータス**: 新規初期化済みリポジトリ。ソースコードなし。開発準備完了。
 
-- **リモート**: `http://local_proxy@127.0.0.1:45103/git/shin199712/No.1`
-- **デフォルトブランチ**: `main`（または `master`）
+- **リモート**: `http://local_proxy@127.0.0.1:43515/git/shin199712/No.1`
+- **デフォルトブランチ**: `master`
 - **フィーチャーブランチ**: `claude/<説明>-<セッションID>` の命名規則に従う
+
+### 現在のブランチ状態
+
+| ブランチ | 説明 |
+|----------|------|
+| `master` | デフォルトブランチ（コミット履歴あり） |
+| `claude/add-claude-documentation-Vez7U` | CLAUDE.md 追加・翻訳作業ブランチ |
+| `claude/claude-md-mm7ic8i3va32zfp1-xsJsx` | リモートのみ（過去のCLAUDE.md作業） |
+
+### コミット履歴
+
+```
+488ff59 Translate CLAUDE.md to Japanese
+3dfa0b4 Add comprehensive CLAUDE.md for AI assistant guidance
+```
 
 ## Gitワークフロー
 
